@@ -44,7 +44,7 @@ class Show{
   caption(who,t){const c=$('.cap.'+who,this.root);c.replaceChildren(...t.split(/\s+/).flatMap(w=>{const s=document.createElement('span');s.textContent=w;return[s,' ']}));return c}
   label(t){$('.lbl',this.root).textContent=t}
   /* the browser only names a line the server made; it never sends free text */
-  voiceUrl(who,id){let v='';try{v=JSON.parse(localStorage.sndVoices||'{}')[who]||''}catch{}return '/voice/'+id+'?'+new URLSearchParams({w:who,...(v?{v}:{})})}
+  voiceUrl(who,id){let o={};try{o=JSON.parse(localStorage.sndVoices||'{}')}catch{}const v=o[who]||'',st=o.style||'';return '/voice/'+id+'?'+new URLSearchParams({w:who,...(v?{v}:{}),...(st?{s:st}:{})})}
   /* ambil suara lebih dulu supaya antar baris tidak ada jeda */
   fetchVoice(who,id){if(!Show.voice||!id)return Promise.resolve(null);this.vc??=new Map();const u=this.voiceUrl(who,id);if(!this.vc.has(u))this.vc.set(u,fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(b=>this.audio().decodeAudioData(b)).catch(()=>{this.vc.delete(u);return null}));return this.vc.get(u)}
   /* satu suara; selesai saat kalimatnya habis */
