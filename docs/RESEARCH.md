@@ -21,7 +21,7 @@ What was checked during the build, what came out, and where it came from. Times 
 
 ## Tests
 
-`npm test` on the build container (Node 22.24, Linux), 2026-12-31: **35 passed, 0 failed.**
+`npm test` on the build container (Node 22.24, Linux), 2026-12-31: **36 passed, 0 failed.**
 
 - Scoring (`test/rules.test.js`): 1, 2, 3 and 4 players, a tie at the top, beating and losing to the ghost, full time with unfinished players, usual time after three matches, name and quote cleaning.
 - Commentary checks (`test/booth.test.js`): made-up numbers, banned and unkind words, bad shape, prompt leaks, every recorded line passing the same checks, a slow model (second request after 3 s), a 429, a dead model (gives up inside 8 s), a model that keeps inventing numbers, a name that tries to give orders. All with a fake model; the live model has not been called from this build yet.
