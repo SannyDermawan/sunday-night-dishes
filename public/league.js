@@ -11,7 +11,9 @@ let fresh=false,wantNext=false,home=read('sndHome',null),ws=null,S=null,T=[],sig
 /* ---------- join panel, Full time button, AI label ---------- */
 const join=el('div',null,'join');join.innerHTML='<canvas width="148" height="148" aria-label="QR code to join from a phone"></canvas><div><h2>Join from a phone</h2><p>Scan the code or open <a id="jl" target="_blank" rel="noopener"></a></p><p class="st" id="jst" role="status">Waking up the arena...</p></div>';
 F.querySelector('.go').before(join);
-const forget=el('button','Forget everything','forget');forget.type='button';F.querySelector('.season').append(forget);
+const chal=el('button','Challenge another home','forget');chal.type='button';const forget=el('button','Forget everything','forget');forget.type='button';const sm=el('div',null,'smalls');sm.append(chal,forget);F.querySelector('.season').append(sm);
+chal.onclick=()=>{if(!ws||ws.readyState!==1)return status('Still connecting to the arena. One second.');cmd({t:'challenge'})};
+const vs=new URLSearchParams(location.search).get('vs');if(vs)history.replaceState(null,'',location.pathname);let vsSent=false;
 forget.onclick=()=>{if(confirm('Forget the season table, the usual times and everything Rudy and Bam remember about this home?'))cmd({t:'forget'})};
 const ft=el('button','Full time','ft');ft.hidden=true;$('.ctl',tv).prepend(ft);ft.onclick=()=>cmd({t:'fulltime'});
 
@@ -30,7 +32,7 @@ async function connect(){
   if(!await ensureHome())return;
   const url=location.origin+'/j/'+home.code;$('#jl').href=url;$('#jl').textContent=url.replace(/^https?:\/\//,'');qr(url);
   ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?l='+home.code+'&k='+encodeURIComponent(home.host));
-  ws.onopen=()=>{retry=0;if(wantNext){wantNext=false;ws.send(JSON.stringify({t:'next'}))}status('Code '+home.code+'. Phones that join show up here.');sent=''};
+  ws.onopen=()=>{retry=0;if(vs&&!vsSent){vsSent=true;ws.send(JSON.stringify({t:'accept',token:vs}))}if(wantNext){wantNext=false;ws.send(JSON.stringify({t:'next'}))}status('Code '+home.code+'. Phones that join show up here.'+(S?.duel?' Linked with another home.':''));sent=''};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}on(m)};
   ws.onclose=e=>{ws=null;if(e.code===4004||e.code===4003){home=null;localStorage.removeItem('sndHome');return connect()}if(ended||document.hidden&&hideT===-1)return;status('Reconnecting...');setTimeout(connect,Math.min(8000,700*2**retry++))};
 }
@@ -41,6 +43,8 @@ function on(m){
   if(m.k==='state')return state(m);
   if(m.k==='ev')return ev(m);
   if(m.k==='say')return say(m);
+  if(m.k==='challenge'){navigator.clipboard?.writeText(m.url).catch(()=>{});status('');const p=$('#jst');p.textContent='Send this link to the other home (copied): ';const a=el('a',m.url);a.href=m.url;a.target='_blank';a.rel='noopener';p.append(a);return}
+  if(m.k==='duel')return status(m.ok?'Challenge on. Play a match: the home with the best average wins.':({peer:'That link points to a server we do not talk to.',self:'That is your own challenge link. Send it to another home.',away:'The other home is not answering right now. Try again in a minute.'})[m.error]||'That challenge link does not work.');
   if(m.k==='error'&&m.text)status(m.text);
 }
 
@@ -87,10 +91,11 @@ function ev(m){const s=S;if(m.e==='start'){fresh=true;return}
   if(m.e==='lead'){show.lead(m.l);if(m.l!=null&&P.length>1&&s.rev==null){show.slam(P[m.l].name+' leads!');show.horn(true)}}
   if(m.e==='var'){const x=P[m.p],o=P[m.o];show.horn();const v=show.over('var','<h2>VAR!</h2><p></p>');$('p',v).textContent=`${x.name} is challenging ${o.name}'s ${m.item.toLowerCase()}. ${o.name}, answer on your phone.`;[...$('.tabs').children].find(b=>+b.dataset.i===m.o)?.click()}
   if(m.e==='own'||m.e==='deny'){const x=P[m.p],own=m.e==='own';show.unover();show.crowd();if(own)show.slam('Again!');show.news(own?`${x.name} admits it. ${m.item} goes again`:`${x.name} swears it is done. Play on`)}
+  if(m.e==='duel'){if(m.result){const p=$('.result p',tv);if(p)p.textContent=m.result.text+' '+(m.result.duel||'');if(S)S.result=m.result}else show.news(m.text);return}
   if(m.e==='end'){const r=m.result;ft.hidden=true;show.unover();show.lead(null);if(r.idx!=null)show.a?.finish(r.idx);show.slam(r.win?r.win+' wins!':'Dead heat!');show.horn(true);show.roar(.35,3);$('#phones').hidden=true;delete $('.gl',tv).dataset.near;show.a?.resize();show.run++;show.a?.hush();show.hush();sayQ=Promise.resolve();ended=true;
     clearTimeout(ev.t);ev.t=setTimeout(()=>result(r),16000)}}
 function say(m){const run=show.run;sayQ=sayQ.then(async()=>{if(run!==show.run&&!m.final)return;show.label(m.ai?'Live AI':'Recorded lines');await show.say(m.lines,show.run,m.tg,m.ids);cmd({t:'said',n:m.n});if(m.final&&S?.result){clearTimeout(ev.t);result(S.result)}}).catch(()=>{})}
-function result(r){if($('.result',tv))return;tv.classList.remove('on');show.news('');const o=el('div',null,'result');o.append(el('h2',r.title),el('p',r.text));const A=el('div',null,'acts'),b=el('button','Next match','btn bulbs');b.onclick=()=>{ended=false;if(ws?.readyState===1)cmd({t:'next'});else wantNext=true;back()};A.append(b);o.append(A);tv.append(o);show.a?.party();
+function result(r){if($('.result',tv))return;tv.classList.remove('on');show.news('');const o=el('div',null,'result');o.append(el('h2',r.title),el('p',r.text+(r.duel?' '+r.duel:'')));const A=el('div',null,'acts'),b=el('button','Next match','btn bulbs');b.onclick=()=>{ended=false;if(ws?.readyState===1)cmd({t:'next'});else wantNext=true;back()};A.append(b);o.append(A);tv.append(o);show.a?.party();
   setTimeout(()=>{if(ended)hangUp()},4000)}
 function back(keepSocket){inMatch=false;ended=false;show.stop();show.setSound(false);delete $('.gl',tv).dataset.near;show.a?.resize();tv.classList.add('lobbying');tv.classList.remove('on','match');$('#phones').hidden=true;$('#phones iframe').src='about:blank';ft.hidden=true;sig='';if(!ws)connect();if(S)state({...S,phase:'lobby'});else lobby()}
 $('.quit',tv).onclick=()=>{cmd({t:'leave'});back()};

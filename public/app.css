@@ -34,7 +34,7 @@ input:not([type=checkbox]),select{font:700 19px Figtree;min-height:50px;padding:
 .join h2{font-size:28px}.join p{margin-top:6px;font-weight:600}.join a{color:#fff;font-weight:800;word-break:break-all}.join .st{font-size:15px;color:#ffe9b8}
 fieldset .tag{justify-self:start;padding:4px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;font-size:14px}fieldset .tag.off{background:rgba(20,0,6,.5);color:#fff}
 fieldset.joined input:disabled,fieldset.joined select:disabled{opacity:1}
-.season .forget{grid-column:1/-1;justify-self:start;min-height:44px;font-weight:700;text-decoration:underline;color:#fff}
+.season .smalls{grid-column:1/-1;display:flex;gap:22px;flex-wrap:wrap}.season .forget{min-height:44px;font-weight:700;text-decoration:underline;color:#fff}
 .ctl .ft{background:var(--gold)}.ctl .ft:disabled{opacity:.55;cursor:not-allowed}
 .hp .ask{display:grid;gap:10px;padding:14px;border-radius:16px;background:rgba(20,0,6,.5);font-weight:800}.hp .ask div{display:flex;gap:10px}.hp .ask .btn{flex:1;min-height:54px}
 .hp form.joinf{display:grid;gap:12px}.hp form.joinf label{display:grid;gap:6px;font-weight:700}.hp form.joinf input,.hp form.joinf select{min-height:52px;border-radius:12px;border:0;padding:0 14px;font:600 18px Figtree;color:var(--ink);background:#fff}

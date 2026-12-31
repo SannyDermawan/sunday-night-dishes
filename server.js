@@ -51,6 +51,7 @@ const spoken = l => String(l).replace(/^(RUDY|BAM|BOTH):\s*/, '').replace(/\s*--
 const voiceIp = new Limit(+process.env.VOICE_PER_IP_HOUR || 400, 3600e3);
 const voiceDay = new Limit(+process.env.VOICE_NEW_PER_DAY || 3000, 864e5);
 const inflight = new Map();
+const duelIp = new Limit(+process.env.DUEL_PER_IP_MIN || 120, 60e3);
 
 async function voice(req, res, id, q, ip) {
   const w = q.get('w') === 'bam' ? 'bam' : q.get('w') === 'rudy' ? 'rudy' : null;
@@ -101,6 +102,7 @@ function body(req, max = 4000) {
     req.on('error', () => res(null));
   });
 }
+const originOf = req => (String(req.headers['x-forwarded-proto'] || (req.socket.encrypted ? 'https' : 'http')).split(',')[0].trim() === 'https' ? 'https://' : 'http://') + req.headers.host;
 const sameSite = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host; } catch { return false; } };
 
 function serveStatic(req, res, p) {
@@ -144,6 +146,11 @@ const server = http.createServer(async (req, res) => {
       const r = league.join(m[1], b);
       return json(res, r.error ? (r.error === 'code' ? 404 : 409) : 200, r);
     }
+    if ((m = /^\/api\/duel\/([A-Z0-9]{4,8})\/(accept|live|final)$/.exec(p)) && req.method === 'POST') {
+      if (!duelIp.ok(ip)) return json(res, 429, { error: 'slow down' });
+      const st = league.duels.receive(m[1], m[2], await body(req));
+      return json(res, st, { ok: st === 200 });
+    }
     if (p.startsWith('/api/')) return json(res, 404, { error: 'not found' });
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'text/plain', 'no');
     return serveStatic(req, res, p);
@@ -159,7 +166,7 @@ server.on('upgrade', (req, sock, head) => {
   const u = new URL(req.url, 'http://x');
   if (u.pathname !== '/ws' || !sameSite(req)) return sock.destroy();
   wss.handleUpgrade(req, sock, head, ws => {
-    const r = league.attach(u.searchParams.get('l'), u.searchParams.get('k'), ws);
+    const r = league.attach(u.searchParams.get('l'), u.searchParams.get('k'), ws, originOf(req));
     if (r.error) { ws.send(JSON.stringify({ k: 'error', error: r.error })); return ws.close(4000 + (r.error === 'code' ? 4 : 3), r.error); }
     const c = r.c;
     let n = 0, t = Date.now();
