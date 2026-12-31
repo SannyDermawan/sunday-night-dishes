@@ -1,5 +1,6 @@
-"""Buat preview/laga.js: pertandingan contoh untuk 1 sampai 4 pemain. Kalimat asli dari model."""
-import sys,os,json,time;os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,'../preview')
+"""Builds public/laga.js: the demo matches for 1 to 4 players, with lines written by the live model.
+Used during the build. Needs Python 3 and ADAPTION_API_KEY. Not needed to run the app."""
+import sys,os,json,time;os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,'.')
 from booth import booth;from concurrent.futures import ThreadPoolExecutor
 A=dict(Mom=('Dishes',850),Kai=('Laundry',1110),Dad=('Living room',720),Gran=('Bathroom',960));A['Last week']=('Dishes',850)
 def dur(s):
@@ -28,7 +29,7 @@ G={
  done(120,'Gran',['Mirror'],.25,crowd=1),done(240,'Dad',['Pillows'],.25),done(300,'Mom',['Glasses','Plates'],.5,crowd=1),E(360,'Kai: "This sock has no partner"','Minute 6. Kai shouts: this sock has no partner!',by='Kai'),done(480,'Gran',['Sink','Shower'],.75,crowd=1),
  E(540,'Dad calls VAR on Gran','Dad presses the VAR button. He says nobody cleans a shower that fast.',by='Dad',var=['Dad','the shower','nobody is that fast']),E(570,'Verdict: spotless. Gran was right','Verdict: Gran\'s shower is spotless. Play on.',by='Gran',slam='Spotless!',crowd=1),
  done(780,'Gran',['Toilet'],1,crowd=1),E('FT','Full time','Full time. Gran was 19% faster than usual and wins. Mom 8% faster, Kai 5% faster. Dad was 6% slower and takes the bins out.',{'Mom':[1,70],'Kai':[1,60],'Dad':[1,-40]},win='Gran',end=1,res='Gran 19% faster than usual. Dad was slower, so Dad takes the bins out.')])}
-LAMA=json.load(open('laga.json',encoding='utf8')) if os.path.exists('laga.json') else {}
+LAMA=json.load(open('demo-match.json',encoding='utf8')) if os.path.exists('demo-match.json') else {}
 def run(n):
     P,ev=G[n];log=[];rec=[];names=['Mom','Kai','Dad','Gran','Rudy','Bam'];T=[]
     for i,e in enumerate(ev):
@@ -38,12 +39,12 @@ def run(n):
     return n,T
 only=[int(x) for x in sys.argv[1:]] or [1,2,3,4]
 with ThreadPoolExecutor(1) as p:R=list(p.map(run,only))
-O=json.load(open('laga.json',encoding='utf8')) if os.path.exists('laga.json') else {}
+O=json.load(open('demo-match.json',encoding='utf8')) if os.path.exists('demo-match.json') else {}
 for n in only:
     for e in G[n][1]:
         e['lines']=[w+': '+t[0].upper()+t[1:].replace(' i ',' I ').replace(' i\'',' I\'') for w,t in(l.split(': ',1) for l in e['lines'])]
 for n in only:O[str(n)]=dict(players=[dict(name=x,chore=A[x][0],avg=A[x][1],ghost=x=='Last week') for x in G[n][0]],events=G[n][1])
-json.dump(O,open('laga.json','w',encoding='utf8'),indent=1,ensure_ascii=False);open('../preview/laga.js','w',encoding='utf8').write('/* Kalimat asli keluaran model saat tes */\nconst LAGA='+json.dumps(O,ensure_ascii=False)+';\n')
+json.dump(O,open('demo-match.json','w',encoding='utf8'),indent=1,ensure_ascii=False);open('../public/laga.js','w',encoding='utf8').write('/* Demo matches. The lines are real output of the model, recorded during the build. */\nconst LAGA='+json.dumps(O,ensure_ascii=False)+';\n')
 for n,T in R:
     print(f'\n===== {n} pemain')
     for e,(s,rej,l) in zip(G[n][1],T):print(f"# {e['news']} ({s:.1f}s {rej or ''})\n   "+'\n   '.join(e['lines'] or ['KOSONG']))
