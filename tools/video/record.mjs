@@ -43,8 +43,8 @@ await clip('match', async page => {
   await page.waitForFunction(() => /^Code /.test(document.querySelector('#jst')?.textContent || ''), null, { timeout: 30000 });
   await sleep(3000);
   await page.click('#lobby .go .btn');
-  await page.waitForSelector('#phones:not([hidden]) iframe');
-  const phone = () => page.frameLocator('#phones iframe');
+  await page.waitForSelector('#phones:not([hidden]) iframe.on');
+  const phone = () => page.frameLocator('#phones iframe.on');
   const tab = n => page.click(`#phones .tabs button:has-text("${n}")`);
   const tap = async (n, item) => { await tab(n); await sleep(700); await phone().locator(`#items button:has-text("${item}")`).click(); };
   await sleep(2500);

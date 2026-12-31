@@ -34,9 +34,9 @@ for (const [w, h] of sizes) {
   await page.screenshot({ path: `${OUT}/${w}-league-lobby.png`, timeout: 180000 });
   const t1 = Date.now();
   await page.click('#lobby .go .btn');
-  await page.waitForSelector('#phones:not([hidden]) iframe', { timeout: 15000 }).catch(() => {});
+  await page.waitForSelector('#phones:not([hidden]) iframe.on', { timeout: 15000 }).catch(() => {});
   await sleep(3000);
-  const phone = page.frameLocator('#phones iframe');
+  const phone = page.frameLocator('#phones iframe.on');
   const tab = async n => { const b = page.locator(`#phones .tabs button:has-text("${n}")`); if (await b.count() && await b.isVisible()) await b.click(); await sleep(800); };
   await tab('Mom'); await phone.locator('#items button:has-text("Glasses")').click(); await sleep(3500);
   await page.screenshot({ path: `${OUT}/${w}-league-match.png`, timeout: 180000 });

@@ -45,6 +45,20 @@ What was checked during the build, what came out, and where it came from. Times 
 | Screenshots with 3D | Headless Chromium on the Sprite renders the arena in software, using all 8 CPUs for minutes per screenshot. It was stopped after about five minutes to protect the $1 credit, with no screenshots made. |
 | Cloud browser used for checks | It has no WebGL and its WebSockets never reach the server (closed with 1006 before the request arrives; the server log shows no attempt). So it shows the still-picture fallback and cannot play a league. Real browsers are not affected; screenshots are taken with headless Chromium on the Sprite instead. |
 
+## Making it lighter (2026-12-31, after the owner found it heavy)
+
+| What | Before | After |
+|---|---|---|
+| Bytes for the first screen of the landing page (HTML, CSS, scripts, three.js, both characters, stage pictures, fonts) | 6.33 MB, sent uncompressed | 2.22 MB: text, scripts and the 3D models are sent brotli-compressed (the sock model goes from 2.9 MB to 0.42 MB) |
+| Pictures further down the landing page | 1.38 MB loaded at once | loaded when scrolled to |
+| Repeat visits | every page and script downloaded again | answered with "not changed" (ETag) or from the browser cache |
+| Switching the docked phone (Mom to Kai) | the phone page was reloaded and reconnected on every switch | each phone page is opened once at kick-off; a switch only shows a page that is already open |
+| Typing a name in the lobby | the 3D piles were rebuilt on every key press | rebuilt once the field changes |
+| 3D on phones and small laptops (touch screen, 4 cores or fewer, or 4 GB or less) | the same as a desktop | no anti-aliasing, at most 1 pixel per CSS pixel, cheaper shadows (512 px), 30 frames a second, and the resolution steps down further if frames are still slow |
+| 3D when the tab is hidden or the arena is scrolled away | paused when scrolled away | also paused when the tab is hidden |
+
+Frame rate and timings on a real phone have not been measured: the build machine has no browser, and the cloud browser has no WebGL.
+
 ## Not tried yet
 
 - Anything on the live Sprite: the public URL, commentary and voices through the connectors, sleep and wake with the season kept, two Sprites playing each other.

@@ -56,8 +56,8 @@ function lobby(){const B=T.map((s,i)=>{const f=el('fieldset');f.style.setPropert
     if(s.phone){f.classList.add('joined');f.append(el('p',s.online?'Joined from a phone':'Phone not connected','tag'+(s.online?'':' off')));[A,C,M].forEach(x=>x.disabled=true)}
     f.append(L('Player',A),L('Chore',C),L('Usual minutes',M));if(T.length>1){const x=el('button','Remove','rm');x.type='button';x.setAttribute('aria-label','Remove '+s.name);x.onclick=()=>{keep();T.splice(i,1);lobby();sendTeam()};f.append(x)}else f.append(el('p','You will race the ghost of your last Sunday.','note'));return f});
   if(T.length<4){const b=el('button','Add a player','plus');b.type='button';b.onclick=()=>{keep();const d=DEF.find(d=>!T.some(t=>t.name===d[0]))||['Guest','Dishes',14];T.push({name:d[0],chore:d[1],mins:d[2]});lobby();sendTeam()};B.push(b)}$('#team').replaceChildren(...B);show.players(T.map(s=>({name:s.name,chore:s.chore,avg:s.mins*60})))}
-F.addEventListener('input',()=>{keep();show.players(T.map(s=>({name:s.name,chore:s.chore,avg:s.mins*60})));sendTeam()});
-F.addEventListener('change',()=>{keep();sendTeam()});
+F.addEventListener('input',()=>{keep();sendTeam()});
+F.addEventListener('change',e=>{keep();if(e.target.closest('.team'))show.players(T.map(s=>({name:s.name,chore:s.chore,avg:s.mins*60})));sendTeam()});
 
 function state(s){S=s;table(s.season);
   if(s.phase==='lobby'){
@@ -80,10 +80,13 @@ F.onsubmit=e=>{e.preventDefault();keep();const I=[...F.querySelectorAll('[name=n
   show.setSound(true);clearTimeout(push);sent='';cmd({t:'team',players:T.map(x=>({id:x.id,name:x.name.trim(),chore:x.chore,mins:x.mins})),fast:F.elements.fast.checked});cmd({t:'start',fast:F.elements.fast.checked})};
 function enter(s,fresh){inMatch=true;ended=false;show.stop();$('.result',tv)?.remove();tv.classList.remove('lobbying');tv.classList.add('on','match');show.a?.resize();show.players(s.P);tabs(s);
   if(fresh){show.slam('Aprons on!');show.horn(true);show.roar();show.news('Shout or tap on the phone when something is done')}else show.news(s.phase==='over'?'':'Back in the match')}
-function tabs(s){const box=$('.tabs'),f=$('#phones iframe'),L=s.P.map((p,i)=>({p,i,seat:s.seats.find(x=>x.name===p.name)})).filter(x=>!x.p.ghost&&x.seat&&!x.seat.phone&&x.seat.key);
-  const pick=k=>{const x=L[k];if(!x)return;f.src='phone.html?l='+home.code+'&k='+encodeURIComponent(x.seat.key)+'&dock=1';[...box.children].forEach((b,j)=>b.setAttribute('aria-selected',j===k))};
+/* docked phones: one page per player, loaded once, so switching is instant */
+function tabs(s){const box=$('.tabs'),dock=$('#phones'),L=s.P.map((p,i)=>({p,i,seat:s.seats.find(x=>x.name===p.name)})).filter(x=>!x.p.ghost&&x.seat&&!x.seat.phone&&x.seat.key);
+  dock.querySelectorAll('iframe').forEach(f=>f.remove());
+  const F=L.map(x=>{const f=document.createElement('iframe');f.title=x.p.name+"'s phone";f.src='phone.html?l='+home.code+'&k='+encodeURIComponent(x.seat.key)+'&dock=1';f.style.display='none';dock.append(f);return f});
+  const pick=k=>{if(!F[k])return;F.forEach((f,j)=>{f.style.display=j===k?'':'none';f.classList.toggle('on',j===k)});[...box.children].forEach((b,j)=>b.setAttribute('aria-selected',j===k))};
   box.replaceChildren(...L.map((x,k)=>{const b=el('button',x.p.name);b.type='button';b.setAttribute('role','tab');b.dataset.i=x.i;b.style.setProperty('--c',COL[x.i]);b.onclick=()=>pick(k);return b}));box.hidden=L.length<2;
-  $('#phones').hidden=!L.length;if(L.length){$('.gl',tv).dataset.near=1;pick(0)}else delete $('.gl',tv).dataset.near;show.a?.resize()}
+  dock.hidden=!L.length;if(L.length){$('.gl',tv).dataset.near=1;pick(0)}else delete $('.gl',tv).dataset.near;show.a?.resize()}
 function ev(m){const s=S;if(m.e==='start'){fresh=true;return}
   if(!s?.P)return;const P=s.P;
   if(m.e==='done'){const x=P[m.p];show.news(`${x.name}: "${m.item} done!"`);show.roar();show.burst(m.p,4);show.crowd()}
@@ -97,7 +100,7 @@ function ev(m){const s=S;if(m.e==='start'){fresh=true;return}
 function say(m){const run=show.run;sayQ=sayQ.then(async()=>{if(run!==show.run&&!m.final)return;show.label(m.ai?'Live AI':'Recorded lines');await show.say(m.lines,show.run,m.tg,m.ids);cmd({t:'said',n:m.n});if(m.final&&S?.result){clearTimeout(ev.t);result(S.result)}}).catch(()=>{})}
 function result(r){if($('.result',tv))return;tv.classList.remove('on');show.news('');const o=el('div',null,'result');o.append(el('h2',r.title),el('p',r.text+(r.duel?' '+r.duel:'')));const A=el('div',null,'acts'),b=el('button','Next match','btn bulbs');b.onclick=()=>{ended=false;if(ws?.readyState===1)cmd({t:'next'});else wantNext=true;back()};A.append(b);o.append(A);tv.append(o);show.a?.party();
   setTimeout(()=>{if(ended)hangUp()},4000)}
-function back(keepSocket){inMatch=false;ended=false;show.stop();show.setSound(false);delete $('.gl',tv).dataset.near;show.a?.resize();tv.classList.add('lobbying');tv.classList.remove('on','match');$('#phones').hidden=true;$('#phones iframe').src='about:blank';ft.hidden=true;sig='';if(!ws)connect();if(S)state({...S,phase:'lobby'});else lobby()}
+function back(keepSocket){inMatch=false;ended=false;show.stop();show.setSound(false);delete $('.gl',tv).dataset.near;show.a?.resize();tv.classList.add('lobbying');tv.classList.remove('on','match');$('#phones').hidden=true;$('#phones').querySelectorAll('iframe').forEach(f=>f.remove());ft.hidden=true;sig='';if(!ws)connect();if(S)state({...S,phase:'lobby'});else lobby()}
 $('.quit',tv).onclick=()=>{cmd({t:'leave'});back()};
 $('.gl',tv).dataset.lift=1;
 T=DEF.slice(0,3).map(([name,chore,mins])=>({name,chore,mins}));

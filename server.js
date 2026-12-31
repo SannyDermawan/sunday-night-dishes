@@ -157,6 +157,33 @@ function body(req, max = 4000) {
 const originOf = req => (String(req.headers['x-forwarded-proto'] || (req.socket.encrypted ? 'https' : 'http')).split(',')[0].trim() === 'https' ? 'https://' : 'http://') + req.headers.host;
 const sameSite = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host; } catch { return false; } };
 
+// Text, scripts and the 3D models are sent compressed (brotli or gzip). The
+// compressed copies are made once, in the background, when the server starts.
+const zlib = require('node:zlib');
+const PACK = new Set(['.html', '.js', '.css', '.json', '.glb', '.svg', '.txt']);
+const packed = new Map(); // file -> {br, gz, mtime}
+function pack(f, st) {
+  const k = packed.get(f);
+  if (k && k.mtime === st.mtimeMs) return k;
+  if (k?.busy) return null;
+  const e = { mtime: st.mtimeMs, busy: true };
+  packed.set(f, e);
+  fs.readFile(f, (err, b) => {
+    if (err) return packed.delete(f);
+    zlib.brotliCompress(b, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: b.length } }, (e1, br) => {
+      zlib.gzip(b, { level: 9 }, (e2, gz) => { if (!e1) e.br = br; if (!e2) e.gz = gz; e.busy = false; });
+    });
+  });
+  return null;
+}
+(function warm(dir) {
+  for (const n of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, n.name);
+    if (n.isDirectory()) warm(f);
+    else if (PACK.has(path.extname(f).toLowerCase())) pack(f, fs.statSync(f));
+  }
+})(PUB);
+
 function serveStatic(req, res, p) {
   if (p === '/') p = '/index.html';
   let f;
@@ -166,7 +193,18 @@ function serveStatic(req, res, p) {
     if (err || !st.isFile()) return send(res, 404, 'text/html; charset=utf-8', fs.readFileSync(path.join(PUB, '404.html')));
     const ext = path.extname(f).toLowerCase();
     const long = /^\/(vendor|fonts|img)\//.test(p);
-    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': long ? 'public, max-age=604800' : 'no-cache', ...SEC });
+    const tag = '"' + st.size.toString(36) + '-' + Math.floor(st.mtimeMs).toString(36) + '"';
+    const head = { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': long ? 'public, max-age=604800' : 'no-cache', ETag: tag, Vary: 'Accept-Encoding', ...SEC };
+    if (req.headers['if-none-match'] === tag) { res.writeHead(304, head); return res.end(); }
+    const ae = String(req.headers['accept-encoding'] || '');
+    const k = PACK.has(ext) ? pack(f, st) : null;
+    const enc = k && !k.busy ? (/\bbr\b/.test(ae) && k.br ? 'br' : /\bgzip\b/.test(ae) && k.gz ? 'gzip' : null) : null;
+    if (enc) {
+      const b = enc === 'br' ? k.br : k.gz;
+      res.writeHead(200, { ...head, 'Content-Encoding': enc, 'Content-Length': b.length });
+      return res.end(req.method === 'HEAD' ? undefined : b);
+    }
+    res.writeHead(200, { ...head, 'Content-Length': st.size });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(f).pipe(res);
   });
