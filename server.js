@@ -167,7 +167,7 @@ const server = http.createServer(async (req, res) => {
 const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
 server.on('upgrade', (req, sock, head) => {
   const u = new URL(req.url, 'http://x');
-  if (u.pathname !== '/ws' || !sameSite(req)) return sock.destroy();
+  if (u.pathname !== '/ws' || !sameSite(req)) { console.log('[ws] refused', u.pathname, 'origin', req.headers.origin, 'host', req.headers.host); return sock.destroy(); }
   wss.handleUpgrade(req, sock, head, ws => {
     const r = league.attach(u.searchParams.get('l'), u.searchParams.get('k'), ws, originOf(req));
     if (r.error) { ws.send(JSON.stringify({ k: 'error', error: r.error })); return ws.close(4000 + (r.error === 'code' ? 4 : 3), r.error); }
