@@ -33,3 +33,7 @@ What was checked during the build, what came out, and where it came from. Times 
 - Anything on the live Sprite: the public URL, commentary and voices through the connectors, sleep and wake with the season kept, two Sprites playing each other.
 - Screenshots against the reference photos, the five judge-flow timings, and performance numbers.
 - Real phones on another device, and the mic in a noisy kitchen.
+
+## Page smoke test without a browser (2026-12-31)
+
+The build container has no browser, so the TV and phone pages were loaded in jsdom against the local server (no WebGL, so the arena fell back to the still picture as designed). Two runs played through: a real phone joining with its own name, chore and time (shown as "Joined from a phone" in the lobby); a match started from the TV with the docked phones; taps; VAR from Kai on Mom, Mom admitting; Full time from the host; the result, the season table and "Next match" back to the lobby. Two bugs were found and fixed: the quick-trial checkbox was read in a way some engines do not support, and players who finished nothing were given different points for the same work. This is not a substitute for real browsers; the screenshots and timings on the live site are still to do.

@@ -76,3 +76,12 @@ test('names and quotes are cut short and stripped', () => {
   assert.ok(R.cleanQuote('x'.repeat(200)).length <= 80);
   assert.ok(!/[<>]/.test(R.cleanQuote('<b>hi</b>')));
 });
+
+test('unfinished players with the same parts share the lower points, and a shared last place skips the bins', () => {
+  const s = R.standings([P('A', 600, 500), P('B', 600, null, 0), P('C', 600, null, 0), P('D', 600, null, 0)]);
+  assert.deepEqual(s.points, { A: 3, B: 0, C: 0, D: 0 });
+  assert.equal(s.bins, null);
+  const t = R.standings([P('A', 600, 500), P('B', 600, null, 2), P('C', 600, null, 2), P('D', 600, null, 1)]);
+  assert.deepEqual(t.points, { A: 3, B: 1, C: 1, D: 0 });
+  assert.equal(t.bins, 'D');
+});
