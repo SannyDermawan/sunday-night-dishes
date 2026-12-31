@@ -43,7 +43,7 @@ const STYLES = {
   hype: { speed: { rudy: 1.35, bam: 1.15 }, fx: 'hype' },
   riot: { speed: { rudy: 1.45, bam: 1.2 }, fx: 'riot', shout: true },
 };
-const DEF_STYLE = STYLES[process.env.VOICE_STYLE] ? process.env.VOICE_STYLE : 'hype';
+const DEF_STYLE = STYLES[process.env.VOICE_STYLE] ? process.env.VOICE_STYLE : 'riot';
 const FX = {
   hype: 'highpass=f=110,lowpass=f=8000,equalizer=f=2800:t=q:w=1.2:g=5,acompressor=threshold=-22dB:ratio=7:attack=4:release=90:makeup=7,aecho=0.85:0.5:38|71:0.16|0.09,loudnorm=I=-11:TP=-1:LRA=6',
   riot: '[0:a]highpass=f=110,lowpass=f=8000,equalizer=f=2800:t=q:w=1.2:g=6,acompressor=threshold=-24dB:ratio=9:attack=3:release=80:makeup=9,aecho=0.85:0.55:38|71:0.2|0.12[v];anoisesrc=color=pink:amplitude=0.6:seed=7,bandpass=f=900:width_type=o:w=2.2,tremolo=f=0.7:d=0.45,volume=0.16[c];[v][c]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-10:TP=-1:LRA=6',
