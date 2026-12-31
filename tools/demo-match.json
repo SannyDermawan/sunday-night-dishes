@@ -1,0 +1,808 @@
+{
+ "1": {
+  "players": [
+   {
+    "name": "Mom",
+    "chore": "Dishes",
+    "avg": 850,
+    "ghost": false
+   },
+   {
+    "name": "Last week",
+    "chore": "Dishes",
+    "avg": 850,
+    "ghost": true
+   }
+  ],
+  "events": [
+   {
+    "t": 0,
+    "news": "Mom against last week's Mom",
+    "log": "Kick-off. Only one player tonight: Mom, on dishes, usual time 14 minutes 10. Her opponent is a ghost: her own run from last week.",
+    "p": {},
+    "slam": "Go!",
+    "lines": [
+     "RUDY: Mom attacks the sink to beat her fourteen ten record --",
+     "BAM: She is scrubbing like a frantic sea otter in a storm.",
+     "RUDY: Look at this epic slow motion drip of suds --",
+     "BAM: I can smell the lemon scent from here.",
+     "BOTH: She has reached the pots!"
+    ]
+   },
+   {
+    "t": 180,
+    "news": "Mom: \"Glasses done!\"",
+    "log": "Minute 3. Mom shouts: glasses done! Mom is now 32 seconds ahead of the usual pace.",
+    "p": {
+     "Mom": [
+      0.25,
+      32
+     ]
+    },
+    "by": "Mom",
+    "lines": [
+     "RUDY: Three minutes in and the glasses are gone! --",
+     "BAM: I can finally feel my heart beating for a cup.",
+     "RUDY: Bam is having a breakdown, she is thirty-two seconds ahead --",
+     "BAM: The crystal is so clear I can see my soul!",
+     "BOTH: She is smashing the pace!"
+    ]
+   },
+   {
+    "t": 300,
+    "news": "Last week's Mom catches up",
+    "log": "Minute 5. The ghost of last week is right beside her. Mom has stopped to answer a message.",
+    "p": {
+     "Last week": [
+      0.35,
+      0
+     ]
+    },
+    "by": "Last week",
+    "lines": [
+     "RUDY: Shhh, minute five and the ghost is right here --",
+     "BAM: She stopped for a text to check her stocks.",
+     "RUDY: The lead is gone, she is idling like a car --",
+     "BAM: I hope the message is about a free toaster.",
+     "BOTH: Get back to the soap!"
+    ]
+   },
+   {
+    "t": 480,
+    "news": "Mom: \"Plates and cutlery done!\"",
+    "log": "Minute 8. Mom shouts: plates and cutlery done! Mom is now 2 minutes 38 seconds ahead of the usual pace.",
+    "p": {
+     "Mom": [
+      0.75,
+      158
+     ]
+    },
+    "by": "Mom",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Plates and cutlery are gone, she is two thirty-eight ahead --",
+     "BAM: The forks are dancing a waltz in the rack.",
+     "RUDY: Will she break the record in the final stretch --",
+     "BAM: My uncle once owned a very small hat.",
+     "BOTH: She is a lightning bolt of soap!"
+    ]
+   },
+   {
+    "t": 600,
+    "news": "Mom versus the frying pan",
+    "log": "Minute 10. Only the frying pan is left. The ghost is still drying cutlery.",
+    "p": {
+     "Last week": [
+      0.7,
+      0
+     ]
+    },
+    "lines": [
+     "RUDY: Only the frying pan remains and she is crushing it --",
+     "BAM: I bet five buttons she forgets to dry the handle.",
+     "RUDY: You are on, and the ghost is still stuck on forks --",
+     "BAM: The ghost is probably thinking about a very large grape.",
+     "BOTH: She is grabbing the pan!"
+    ]
+   },
+   {
+    "t": 780,
+    "news": "Mom: \"Frying pan done!\"",
+    "log": "Minute 13. Mom shouts: frying pan done! Mom is now 1 minute 10 seconds ahead of the usual pace. That is Mom finished.",
+    "p": {
+     "Mom": [
+      1,
+      70
+     ]
+    },
+    "by": "Mom",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Mom finishes the frying pan to crush the clock --",
+     "BAM: She has finally defeated the grease of a thousand meals.",
+     "RUDY: This victory changes the course of domestic hist --",
+     "BAM: Give me the mic, she is just a woman with soap.",
+     "BOTH: She is finished!"
+    ]
+   },
+   {
+    "t": "FT",
+    "news": "Full time",
+    "log": "Full time. Mom beats last week by 1 minute 10, that is 8% faster than usual.",
+    "p": {
+     "Last week": [
+      1,
+      0
+     ]
+    },
+    "win": "Mom",
+    "end": 1,
+    "res": "8% faster than her usual time. Same time next Sunday?",
+    "lines": [
+     "RUDY: Mom beats her ghost by one minute ten seconds --",
+     "BAM: I once spent three years inside a dusty shoe.",
+     "RUDY: Stop it, she is eight percent faster than u --",
+     "BAM: The leather smelled like a wet dog's elbow.",
+     "BOTH: A record shattering dish day!"
+    ]
+   }
+  ]
+ },
+ "2": {
+  "players": [
+   {
+    "name": "Mom",
+    "chore": "Dishes",
+    "avg": 850,
+    "ghost": false
+   },
+   {
+    "name": "Kai",
+    "chore": "Laundry",
+    "avg": 1110,
+    "ghost": false
+   }
+  ],
+  "events": [
+   {
+    "t": 0,
+    "news": "Mom on dishes, Kai on laundry",
+    "log": "Kick-off. Two players. Mom: dishes, usual time 14 minutes 10. Kai: laundry, usual time 18 minutes 30. Everyone races their own usual time.",
+    "p": {},
+    "slam": "Go!",
+    "lines": [
+     "RUDY: Mom hits the suds and Kai grabs the laundry --",
+     "BAM: The laundry is a cloud of linty destiny.",
+     "RUDY: Will Kai beat his eighteen minute mark --",
+     "BAM: I prefer eating my toast with a hammer.",
+     "BOTH: They are both moving at light speed!"
+    ]
+   },
+   {
+    "t": 180,
+    "news": "Mom: \"Glasses done!\"",
+    "log": "Minute 3. Mom shouts: glasses done! Mom is now 32 seconds ahead of the usual pace.",
+    "p": {
+     "Mom": [
+      0.25,
+      32
+     ]
+    },
+    "by": "Mom",
+    "lines": [
+     "RUDY: Mom screams the glasses are done and she is leading --",
+     "BAM: I bet ten buttons Kai trips on a rogue sock.",
+     "RUDY: You are on for a whole bag of --",
+     "BAM: Freshly sliced cucumbers.",
+     "BOTH: She is destroying that clock!"
+    ]
+   },
+   {
+    "t": 360,
+    "news": "Kai: \"This sock has no partner\"",
+    "log": "Minute 6. Kai shouts: this sock has no partner!",
+    "p": {},
+    "by": "Kai",
+    "lines": [
+     "RUDY: Kai discovers a lone sock and the world stops --",
+     "BAM: It is a tragedy written in cotton blend.",
+     "RUDY: This missing partner is the fall of the Roman --",
+     "BAM: I love the smell of old pennies.",
+     "BOTH: He is losing time on the clock!"
+    ]
+   },
+   {
+    "t": 480,
+    "news": "Mom: \"Plates and cutlery done!\"",
+    "log": "Minute 8. Mom shouts: plates and cutlery done! Mom is now 2 minutes 38 seconds ahead of the usual pace.",
+    "p": {
+     "Mom": [
+      0.75,
+      158
+     ]
+    },
+    "by": "Mom",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Mom hits the plates and cutlery at two minutes --",
+     "BAM: I once spent a month in a dark hamper.",
+     "RUDY: Give me the mic, she is a human tornado --",
+     "BAM: I think the soap is actually melted candy.",
+     "BOTH: She is obliterating the world record!"
+    ]
+   },
+   {
+    "t": 540,
+    "news": "Kai: \"Shirts, trousers and towels done!\"",
+    "log": "Minute 9. Kai shouts: shirts, trousers and towels done! Kai is now 4 minutes 52 seconds ahead of the usual pace.",
+    "p": {
+     "Kai": [
+      0.75,
+      292
+     ]
+    },
+    "by": "Kai",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Kai slams the towels and shirts at four minutes --",
+     "BAM: I suspect the laundry is actually a secret portal.",
+     "RUDY: Stop talking, Kai is moving like a rocket ship --",
+     "BAM: My toaster speaks only in riddles.",
+     "BOTH: He has reclaimed the lead!"
+    ]
+   },
+   {
+    "t": 660,
+    "news": "Mom: \"Frying pan done!\"",
+    "log": "Minute 11. Mom shouts: frying pan done! Mom is now 3 minutes 10 seconds ahead of the usual pace. That is Mom finished.",
+    "p": {
+     "Mom": [
+      1,
+      190
+     ]
+    },
+    "by": "Mom",
+    "lines": [
+     "RUDY: Mom just scorched that frying pan to finish the race --",
+     "BAM: Grease behaves as a tiny slip and slide for forks.",
+     "RUDY: Stop talking about forks, she is three minutes ahead --",
+     "BAM: I suspect the Teflon is actually a frozen lake.",
+     "BOTH: She has crossed the finish line!"
+    ]
+   },
+   {
+    "t": 690,
+    "news": "Kai calls VAR on the frying pan",
+    "log": "Kai presses the VAR button. He says Mom's frying pan is still greasy.",
+    "p": {},
+    "by": "Kai",
+    "var": [
+     "Kai",
+     "the frying pan",
+     "still greasy"
+    ],
+    "lines": [
+     "BOTH: Kai calls for a VAR review on the pan!",
+     "RUDY: I said it first, you thief --",
+     "BAM: I spoke it in my mind before you breathed.",
+     "RUDY: Give me that mic, the grease is still there --",
+     "BAM: He thinks the pan is a slippery oil rig."
+    ]
+   },
+   {
+    "t": 720,
+    "news": "Verdict: greasy. Back to the sink",
+    "log": "Minute 12. Verdict: Mom admits the pan is greasy. The finish is cancelled and she goes back to the sink.",
+    "p": {
+     "Mom": [
+      0.75,
+      -82
+     ]
+    },
+    "by": "Mom",
+    "slam": "Greasy!",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Mom admitted the pan is greasy, replay it now --",
+     "BAM: Let me frame this in beautiful slow --",
+     "RUDY: SLOW MOTION! Watch her hands go back to --",
+     "BAM: Cancelled finish, Kai presses the VAR button --",
+     "BOTH: She is washing it again from scratch!"
+    ]
+   },
+   {
+    "t": 840,
+    "news": "Mom: \"Frying pan done!\"",
+    "log": "Minute 14. Mom shouts: frying pan done! Mom is now 10 seconds ahead of the usual pace. That is Mom finished.",
+    "p": {
+     "Mom": [
+      1,
+      10
+     ]
+    },
+    "by": "Mom",
+    "lines": [
+     "RUDY: Kai is hunting shirts and Mom is scrubbing again!",
+     "BAM: I am crying. I am made of cotton. I should not be able to cry.",
+     "RUDY: A sock is crying?! Somebody get this man a --",
+     "BAM: Small glass of water. I want to drink it standing up.",
+     "BOTH: She is back at the sink and barely ten seconds ahead --"
+    ]
+   },
+   {
+    "t": "FT",
+    "news": "Full time",
+    "log": "Full time. Kai finishes 1 minute 30 faster than usual, that is 8%. Mom finishes 10 seconds faster than usual, that is 1%. Kai wins.",
+    "p": {
+     "Kai": [
+      1,
+      90
+     ]
+    },
+    "win": "Kai",
+    "end": 1,
+    "res": "Kai 8% faster than usual, Mom 1%. Mom takes the bins out.",
+    "lines": [
+     "RUDY: Kai finishes the laundry ninety seconds early and wins --",
+     "BAM: He is as fast as a floating piece of lint.",
+     "RUDY: Shh, we must respect the --",
+     "BAM: I can hear the dust mites cheering.",
+     "BOTH: Kai takes the golden hamper!"
+    ]
+   }
+  ]
+ },
+ "3": {
+  "players": [
+   {
+    "name": "Mom",
+    "chore": "Dishes",
+    "avg": 850,
+    "ghost": false
+   },
+   {
+    "name": "Kai",
+    "chore": "Laundry",
+    "avg": 1110,
+    "ghost": false
+   },
+   {
+    "name": "Dad",
+    "chore": "Living room",
+    "avg": 720,
+    "ghost": false
+   }
+  ],
+  "events": [
+   {
+    "t": 0,
+    "news": "Three players, one messy house",
+    "log": "Kick-off. Three players. Mom: dishes, usual time 14 minutes 10. Kai: laundry, usual time 18 minutes 30. Dad: living room, usual time 12 minutes. Everyone races their own usual time.",
+    "p": {},
+    "slam": "Go!",
+    "lines": [
+     "RUDY: Mom, Kai, and Dad are racing their chore clocks now --",
+     "BAM: I once lived in a gym shoe for three years.",
+     "RUDY: The dishes are flying like shrapnel --",
+     "BAM: The laundry is merely a soft cloud of --",
+     "BOTH: Go go go go go!"
+    ]
+   },
+   {
+    "t": 180,
+    "news": "Mom: \"Glasses done!\"",
+    "log": "Minute 3. Mom shouts: glasses done! Mom is now 32 seconds ahead of the usual pace.",
+    "p": {
+     "Mom": [
+      0.25,
+      32
+     ]
+    },
+    "by": "Mom",
+    "lines": [
+     "RUDY: Mom just cleared the glasses and she is leading --",
+     "BAM: Give me that mic, she is chewing on wind.",
+     "RUDY: Stop touching me, she is thirty-two seconds ahead --",
+     "BAM: I suspect she has a secret twin in the sink.",
+     "BOTH: Speedy glasses power!"
+    ]
+   },
+   {
+    "t": 240,
+    "news": "Dad: \"Pillows and table done!\"",
+    "log": "Minute 4. Dad shouts: pillows and table done! Dad is now 2 minutes ahead of the usual pace.",
+    "p": {
+     "Dad": [
+      0.5,
+      120
+     ]
+    },
+    "by": "Dad",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Dad just cleared pillows and table in under four minutes --",
+     "BAM: Two minutes ahead is the kind of cushion a furniture --",
+     "RUDY: NO don't say furniture don't you dare say furnitur --",
+     "BAM: A well-stacked couch could not rest more comfortably than Dad.",
+     "BOTH: The man is fluffing to victory!"
+    ]
+   },
+   {
+    "t": 360,
+    "news": "Kai: \"This sock has no partner\"",
+    "log": "Minute 6. Kai shouts: this sock has no partner!",
+    "p": {},
+    "by": "Kai",
+    "lines": [
+     "BOTH: Kai found a lonely sock at minute six!",
+     "RUDY: I screamed it first you lint-covered --",
+     "BAM: My vocal cords vibrated a microsecond before yours.",
+     "RUDY: He is slowing down for a textile crisis --",
+     "BAM: He is simply interviewing the cotton for a podcast."
+    ]
+   },
+   {
+    "t": 420,
+    "news": "Mom: \"Plates and cutlery done!\"",
+    "log": "Minute 7. Mom shouts: plates and cutlery done! Mom is now 3 minutes 38 seconds ahead of the usual pace.",
+    "p": {
+     "Mom": [
+      0.75,
+      218
+     ]
+    },
+    "by": "Mom",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Look at the plates and cutlery fly in slow motion --",
+     "BAM: It looks like a very wet ballet for dinnerware.",
+     "RUDY: Silence you sock she is three minutes thirty-eight seconds ahead --",
+     "BAM: She is simply racing the clock for a gold medal.",
+     "BOTH: She is a ceramic hurricane!"
+    ]
+   },
+   {
+    "t": 480,
+    "news": "Kai: \"Shirts and trousers done!\"",
+    "log": "Minute 8. Kai shouts: shirts and trousers done! Kai is now 1 minute 15 seconds ahead of the usual pace.",
+    "p": {
+     "Kai": [
+      0.5,
+      75
+     ]
+    },
+    "by": "Kai",
+    "lines": [
+     "RUDY: Kai hits the laundry mark at minute eight, he is --",
+     "BAM: A textile titan who has finally found his soul --",
+     "RUDY: Why are you weeping you dusty piece of --",
+     "BAM: The fold of those trousers is a spiritual awakening --",
+     "BOTH: One minute fifteen seconds ahead!"
+    ]
+   },
+   {
+    "t": 540,
+    "news": "Dad: \"Shelves and floor done!\"",
+    "log": "Minute 9. Dad shouts: shelves and floor done! Dad is now 3 minutes ahead of the usual pace. That is Dad finished.",
+    "p": {
+     "Dad": [
+      1,
+      180
+     ]
+    },
+    "by": "Dad",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Shhh, Dad just finished shelves and floor in nine minutes --",
+     "BAM: He is a quiet ghost gliding over a clean carpet --",
+     "RUDY: He is three minutes ahead of the pace, I can't --",
+     "BAM: Stop whispering because it feels like a secret club --",
+     "BOTH: He is done!"
+    ]
+   },
+   {
+    "t": 570,
+    "news": "Kai calls VAR on Dad",
+    "log": "Kai presses the VAR button. He says Dad pushed the whole mess under the sofa.",
+    "p": {},
+    "by": "Kai",
+    "var": [
+     "Kai",
+     "the living room",
+     "all of it is under the sofa"
+    ],
+    "lines": [
+     "RUDY: Kai hits the button, is Dad hiding dust under the sofa --",
+     "BAM: The moon is made of a very fine aged cheddar --",
+     "RUDY: Stop talking about cheese and look at the evidence --",
+     "BAM: I wonder if sofas can dream of flying to Mars --",
+     "BOTH: VAR replay time!"
+    ]
+   },
+   {
+    "t": 600,
+    "news": "Verdict: it was under the sofa",
+    "log": "Minute 10. Verdict: Dad admits everything is under the sofa. His finish is cancelled and he starts pulling it all out.",
+    "p": {
+     "Dad": [
+      0.5,
+      -240
+     ]
+    },
+    "by": "Dad",
+    "slam": "Sofa!",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Dad admits it all and must pull out the sofa --",
+     "BAM: A dusty garden of forgotten toys is emerging.",
+     "RUDY: Ten dollars if he finds a lost remote --",
+     "BAM: I bet he finds a sandwich from last year.",
+     "BOTH: Look at him pull!"
+    ]
+   },
+   {
+    "t": 780,
+    "news": "Mom: \"Frying pan done!\"",
+    "log": "Minute 13. Mom shouts: frying pan done! Mom is now 1 minute 10 seconds ahead of the usual pace. That is Mom finished.",
+    "p": {
+     "Mom": [
+      1,
+      70
+     ]
+    },
+    "by": "Mom",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Mom finishes the frying pan and claims the gold medal --",
+     "BAM: She has conquered the grease of a thousand ancient empires.",
+     "RUDY: Get away, she is one minute ten seconds ahead of --",
+     "BAM: Her scrubbing is a symphony of soap and bubbles.",
+     "BOTH: The pan is clean!"
+    ]
+   },
+   {
+    "t": "FT",
+    "news": "Full time",
+    "log": "Full time. Mom was 8% faster than usual and wins. Kai was 5% faster. Dad was 6% slower and takes the bins out.",
+    "p": {
+     "Kai": [
+      1,
+      60
+     ],
+     "Dad": [
+      1,
+      -40
+     ]
+    },
+    "win": "Mom",
+    "end": 1,
+    "res": "Mom 8% faster than usual, Kai 5%. Dad was slower, so Dad takes the bins out.",
+    "lines": [
+     "RUDY: Mom wins by eight percent and Kai takes the silver --",
+     "BAM: I once lived in a shoe for three winters.",
+     "RUDY: Give me the mic, Dad is six percent slower --",
+     "BAM: He is dancing with the trash bins now.",
+     "BOTH: The bins are gone!"
+    ]
+   }
+  ]
+ },
+ "4": {
+  "players": [
+   {
+    "name": "Mom",
+    "chore": "Dishes",
+    "avg": 850,
+    "ghost": false
+   },
+   {
+    "name": "Kai",
+    "chore": "Laundry",
+    "avg": 1110,
+    "ghost": false
+   },
+   {
+    "name": "Dad",
+    "chore": "Living room",
+    "avg": 720,
+    "ghost": false
+   },
+   {
+    "name": "Gran",
+    "chore": "Bathroom",
+    "avg": 960,
+    "ghost": false
+   }
+  ],
+  "events": [
+   {
+    "t": 0,
+    "news": "The whole house is playing",
+    "log": "Kick-off. Four players. Mom: dishes, usual time 14 minutes 10. Kai: laundry, usual time 18 minutes 30. Dad: living room, usual time 12 minutes. Gran: bathroom, usual time 16 minutes. Everyone races their own usual time.",
+    "p": {},
+    "slam": "Go!",
+    "lines": [
+     "BOTH: Mom, Kai, Dad, and Gran start the chore race!",
+     "RUDY: I called the start first, you lint-covered --",
+     "BAM: I spoke first, you leaky piece of latex.",
+     "BOTH: Look at that soap bubble fly!"
+    ]
+   },
+   {
+    "t": 120,
+    "news": "Gran: \"Mirror done!\"",
+    "log": "Minute 2. Gran shouts: mirror done! Gran is now 2 minutes ahead of the usual pace.",
+    "p": {
+     "Gran": [
+      0.25,
+      120
+     ]
+    },
+    "by": "Gran",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Gran just wiped the mirror two minutes ahead of schedule --",
+     "BAM: She is moving like a ghostly piece of sourdough --",
+     "RUDY: Look at the slow motion glisten of the glass --",
+     "BAM: It is just a smudge of toothpaste --",
+     "BOTH: What a monster hit!"
+    ]
+   },
+   {
+    "t": 240,
+    "news": "Dad: \"Pillows done!\"",
+    "log": "Minute 4. Dad shouts: pillows done! Dad is now 1 minute behind the usual pace.",
+    "p": {
+     "Dad": [
+      0.25,
+      -60
+     ]
+    },
+    "by": "Dad",
+    "lines": [
+     "RUDY: Dad's living room pillows are done at minute four --",
+     "BAM: He is one minute behind, so what is --",
+     "RUDY: ONE MINUTE BEHIND?! My rubber fingers are pricking!",
+     "BAM: I have never felt anything about a sofa cushion before.",
+     "BOTH: Dad, find another minute or we have to cry!"
+    ]
+   },
+   {
+    "t": 300,
+    "news": "Mom: \"Glasses and plates done!\"",
+    "log": "Minute 5. Mom shouts: glasses and plates done! Mom is now 2 minutes 5 seconds ahead of the usual pace.",
+    "p": {
+     "Mom": [
+      0.5,
+      125
+     ]
+    },
+    "by": "Mom",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Shh, Mom just cleared glasses and plates two minutes ahead --",
+     "BAM: She is a silent wind of ceramic destruction, so --",
+     "RUDY: Stop whispering and scream for the plates --",
+     "BOTH: Two minutes five seconds ahead!"
+    ]
+   },
+   {
+    "t": 360,
+    "news": "Kai: \"This sock has no partner\"",
+    "log": "Minute 6. Kai shouts: this sock has no partner!",
+    "p": {},
+    "by": "Kai",
+    "lines": [
+     "RUDY: Minute six and Kai has a lonely sock without a pair --",
+     "BAM: The laundry is a vast ocean of cotton islands --",
+     "RUDY: Does this mean he loses the entire laundry lead? --",
+     "BAM: I think cheese tastes better when it is warm --",
+     "BOTH: One sock missing in the wash!"
+    ]
+   },
+   {
+    "t": 480,
+    "news": "Gran: \"Sink and shower done!\"",
+    "log": "Minute 8. Gran shouts: sink and shower done! Gran is now 4 minutes ahead of the usual pace.",
+    "p": {
+     "Gran": [
+      0.75,
+      240
+     ]
+    },
+    "by": "Gran",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Gran hits the sink and shower four minutes ahead --",
+     "BAM: She scrubs like a possessed dolphin, so I bet --",
+     "RUDY: I bet she finds a gold coin in the drain --",
+     "BAM: No, I bet the soap bubbles form a tiny horse --",
+     "BOTH: Four minutes ahead of pace!"
+    ]
+   },
+   {
+    "t": 540,
+    "news": "Dad calls VAR on Gran",
+    "log": "Dad presses the VAR button. He says nobody cleans a shower that fast.",
+    "p": {},
+    "by": "Dad",
+    "var": [
+     "Dad",
+     "the shower",
+     "nobody is that fast"
+    ],
+    "lines": [
+     "RUDY: Dad hits the VAR button and challenges the shower --",
+     "BAM: He thinks the soap suds are hiding a secret --",
+     "RUDY: This is the greatest plumbing dispute since the Roman era --",
+     "BAM: I once saw a potato look like a thumb --",
+     "BOTH: Challenge the scrub time!"
+    ]
+   },
+   {
+    "t": 570,
+    "news": "Verdict: spotless. Gran was right",
+    "log": "Verdict: Gran's shower is spotless. Play on.",
+    "p": {},
+    "by": "Gran",
+    "slam": "Spotless!",
+    "crowd": 1,
+    "lines": [
+     "RUDY: The VAR verdict is in, Gran's shower is spotless --",
+     "BAM: I once spent three winters trapped in a dryer --",
+     "RUDY: Stop your weeping you absorbent piece of --",
+     "BOTH: She is four minutes ahead of the clock!"
+    ]
+   },
+   {
+    "t": 780,
+    "news": "Gran: \"Toilet done!\"",
+    "log": "Minute 13. Gran shouts: toilet done! Gran is now 3 minutes ahead of the usual pace. That is Gran finished.",
+    "p": {
+     "Gran": [
+      1,
+      180
+     ]
+    },
+    "by": "Gran",
+    "crowd": 1,
+    "lines": [
+     "RUDY: Gran finishes the toilet three minutes ahead of her pace --",
+     "BAM: I think the toilet is actually a portal to --",
+     "RUDY: Give me the mic you linty piece of --",
+     "BAM: A portal to a world made of wet sponges --",
+     "BOTH: Gran crosses the finish line!"
+    ]
+   },
+   {
+    "t": "FT",
+    "news": "Full time",
+    "log": "Full time. Gran was 19% faster than usual and wins. Mom 8% faster, Kai 5% faster. Dad was 6% slower and takes the bins out.",
+    "p": {
+     "Mom": [
+      1,
+      70
+     ],
+     "Kai": [
+      1,
+      60
+     ],
+     "Dad": [
+      1,
+      -40
+     ]
+    },
+    "win": "Gran",
+    "end": 1,
+    "res": "Gran 19% faster than usual. Dad was slower, so Dad takes the bins out.",
+    "lines": [
+     "RUDY: Gran wins the gold by nineteen percent of her pace --",
+     "BAM: She used the friction of the tile to warp time --",
+     "RUDY: Stop making up science and look at the bins --",
+     "BAM: Dad is now a professional waste management specialist --",
+     "BOTH: Mom and Kai take the silver and bronze!"
+    ]
+   }
+  ]
+ }
+}

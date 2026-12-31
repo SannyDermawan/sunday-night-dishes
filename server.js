@@ -1,0 +1,185 @@
+// Sunday Night Dishes: one small Node server. Static pages, league rooms over
+// WebSocket, the commentary agent and the voice proxy.
+'use strict';
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { WebSocketServer } = require('ws');
+const ai = require('./lib/ai');
+const { Store } = require('./lib/store');
+const { League, Limit } = require('./lib/league');
+const R = require('./lib/rules');
+
+const PORT = +process.env.PORT || 8080;
+const HOST = process.env.HOST || '0.0.0.0';
+const PUB = path.join(__dirname, 'public');
+const DATA = process.env.DATA_DIR || path.join(__dirname, 'data');
+const VOICE_DIR = path.join(DATA, 'voice');
+fs.mkdirSync(VOICE_DIR, { recursive: true });
+
+const store = new Store(DATA);
+let modelMode = 'none', voiceMode = 'none';
+async function refresh() {
+  try { modelMode = (await ai.route('adaption')).mode; voiceMode = (await ai.route('deepgram')).mode; } catch {}
+}
+refresh();
+setInterval(refresh, 120000).unref();
+setInterval(() => store.sweep(), 6 * 3600e3).unref();
+store.sweep();
+
+const league = new League({ store, chat: ai.chat, modelReady: () => modelMode !== 'none' });
+
+// ---------- voices ----------
+const VOICES = {
+  rudy: { list: ['gina', 'sasha', 'haley', 'alicia', 'tegan'], def: process.env.RUDY_VOICE || 'gina', speed: 1.2 },
+  bam: { list: ['cliff', 'rufus', 'russ', 'wade', 'ross'], def: process.env.BAM_VOICE || 'cliff', speed: 1.0 },
+};
+// demo match lines: id d<players>.<event>.<line>
+let DEMO = {};
+try { DEMO = JSON.parse(fs.readFileSync(path.join(PUB, 'laga.js'), 'utf8').replace(/^[\s\S]*?const LAGA=/, '').replace(/;\s*$/, '')); } catch (e) { console.error('demo match not loaded', e.message); }
+// a few fixed lines for the voice picker
+const SAMPLES = { rudy: 'RUDY: Two minutes ahead! Somebody frame that frying pan!', bam: 'BAM: Oh, this is delicious. That pan is a slip and slide for bacteria.' };
+function lineById(id) {
+  let m;
+  if ((m = /^d(\d)\.(\d{1,2})\.(\d)$/.exec(id))) return DEMO[m[1]]?.events?.[+m[2]]?.lines?.[+m[3]] ?? null;
+  if ((m = /^s(rudy|bam)$/.exec(id))) return SAMPLES[m[1]];
+  if (/^r[a-z0-9]{1,12}$/.test(id)) return league.lineText.get(id)?.text ?? null;
+  return null;
+}
+const spoken = l => String(l).replace(/^(RUDY|BAM|BOTH):\s*/, '').replace(/\s*--$/, '...').slice(0, 300);
+const voiceIp = new Limit(+process.env.VOICE_PER_IP_HOUR || 400, 3600e3);
+const voiceDay = new Limit(+process.env.VOICE_NEW_PER_DAY || 3000, 864e5);
+const inflight = new Map();
+
+async function voice(req, res, id, q, ip) {
+  const w = q.get('w') === 'bam' ? 'bam' : q.get('w') === 'rudy' ? 'rudy' : null;
+  const line = lineById(id);
+  if (!w || !line) return send(res, 404, 'text/plain', 'no such line');
+  const V = VOICES[w];
+  const v = V.list.includes(q.get('v')) ? q.get('v') : V.def;
+  const model = `flux-${v}-en`, text = spoken(line);
+  const f = path.join(VOICE_DIR, crypto.createHash('sha256').update(`${model}|2|${V.speed}|${text}`).digest('hex').slice(0, 24) + '.mp3');
+  if (fs.existsSync(f)) return send(res, 200, 'audio/mpeg', fs.readFileSync(f), { 'Cache-Control': 'public, max-age=86400' });
+  if (voiceMode === 'none') return send(res, 503, 'text/plain', 'no voice');
+  if (!voiceIp.ok(ip)) return send(res, 429, 'text/plain', 'slow down');
+  try {
+    let p = inflight.get(f);
+    if (!p) {
+      if (!voiceDay.ok('all')) return send(res, 429, 'text/plain', 'daily voice limit');
+      p = ai.speak(text, model, V.speed).then(b => { fs.writeFileSync(f + '.tmp', b); fs.renameSync(f + '.tmp', f); return b; });
+      inflight.set(f, p);
+      p.finally(() => inflight.delete(f)).catch(() => {});
+    }
+    const b = await p;
+    send(res, 200, 'audio/mpeg', b, { 'Cache-Control': 'public, max-age=86400' });
+  } catch (e) {
+    console.error('[voice]', e.status || '', String(e.message).slice(0, 200));
+    send(res, 502, 'text/plain', 'voice failed');
+  }
+}
+
+// ---------- http ----------
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.json': 'application/json', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.gif': 'image/gif' };
+const SEC = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'same-origin',
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' ws: wss:; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'",
+};
+function send(res, code, type, body, extra = {}) {
+  if (res.headersSent) return;
+  res.writeHead(code, { 'Content-Type': type, 'Content-Length': Buffer.byteLength(body), ...SEC, ...extra });
+  res.end(body);
+}
+const json = (res, code, o) => send(res, code, 'application/json', JSON.stringify(o), { 'Cache-Control': 'no-store' });
+const ipOf = req => String(req.headers['fly-client-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+function body(req, max = 4000) {
+  return new Promise(res => {
+    let b = '';
+    req.on('data', d => { b += d; if (b.length > max) { req.destroy(); res(null); } });
+    req.on('end', () => { try { res(JSON.parse(b || '{}')); } catch { res(null); } });
+    req.on('error', () => res(null));
+  });
+}
+const sameSite = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host; } catch { return false; } };
+
+function serveStatic(req, res, p) {
+  if (p === '/') p = '/index.html';
+  let f;
+  try { f = path.join(PUB, decodeURIComponent(p)); } catch { return send(res, 400, 'text/plain', 'bad path'); }
+  if (!f.startsWith(PUB + path.sep)) return send(res, 404, 'text/plain', 'not found');
+  fs.stat(f, (err, st) => {
+    if (err || !st.isFile()) return send(res, 404, 'text/html; charset=utf-8', fs.readFileSync(path.join(PUB, '404.html')));
+    const ext = path.extname(f).toLowerCase();
+    const long = /^\/(vendor|fonts|img)\//.test(p);
+    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': long ? 'public, max-age=604800' : 'no-cache', ...SEC });
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(f).pipe(res);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const u = new URL(req.url, 'http://x');
+  const p = u.pathname, ip = ipOf(req);
+  try {
+    if (p === '/api/health') return json(res, 200, { ok: true, commentary: modelMode, voice: voiceMode, rooms: league.rooms.size });
+    if (p === '/voice-ready' || p === '/api/voice-ready') return json(res, 200, { ready: voiceMode !== 'none', commentary: modelMode !== 'none' });
+    let m;
+    if ((m = /^\/voice\/([a-z0-9.]{2,20})$/.exec(p)) && req.method === 'GET') return voice(req, res, m[1], u.searchParams, ip);
+    if ((m = /^\/j\/([A-Za-z0-9]{4,8})$/.exec(p))) { res.writeHead(302, { Location: '/phone.html?l=' + m[1].toUpperCase() }); return res.end(); }
+    if (p === '/api/league' && req.method === 'POST') {
+      if (!sameSite(req)) return json(res, 403, { error: 'origin' });
+      const r = league.create(ip);
+      if (r.error) return json(res, 429, { error: 'busy' });
+      return json(res, 200, { code: r.code, host: r.host });
+    }
+    if ((m = /^\/api\/league\/([A-Za-z0-9]{4,8})$/.exec(p)) && req.method === 'GET') {
+      const i = league.info(m[1]);
+      return i ? json(res, 200, i) : json(res, 404, { error: 'code' });
+    }
+    if ((m = /^\/api\/league\/([A-Za-z0-9]{4,8})\/join$/.exec(p)) && req.method === 'POST') {
+      if (!sameSite(req)) return json(res, 403, { error: 'origin' });
+      const b = await body(req);
+      if (!b) return json(res, 400, { error: 'bad' });
+      const r = league.join(m[1], b);
+      return json(res, r.error ? (r.error === 'code' ? 404 : 409) : 200, r);
+    }
+    if (p.startsWith('/api/')) return json(res, 404, { error: 'not found' });
+    if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'text/plain', 'no');
+    return serveStatic(req, res, p);
+  } catch (e) {
+    console.error('[http]', e);
+    send(res, 500, 'text/plain', 'error');
+  }
+});
+
+// ---------- websocket ----------
+const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
+server.on('upgrade', (req, sock, head) => {
+  const u = new URL(req.url, 'http://x');
+  if (u.pathname !== '/ws' || !sameSite(req)) return sock.destroy();
+  wss.handleUpgrade(req, sock, head, ws => {
+    const r = league.attach(u.searchParams.get('l'), u.searchParams.get('k'), ws);
+    if (r.error) { ws.send(JSON.stringify({ k: 'error', error: r.error })); return ws.close(4000 + (r.error === 'code' ? 4 : 3), r.error); }
+    const c = r.c;
+    let n = 0, t = Date.now();
+    ws.isAlive = true;
+    ws.on('pong', () => { ws.isAlive = true; });
+    ws.on('message', d => {
+      if (Date.now() - t > 1000) { t = Date.now(); n = 0; }
+      if (++n > 25) return;
+      let m; try { m = JSON.parse(String(d)); } catch { return; }
+      league.msg(c, m);
+    });
+    ws.on('close', () => league.detach(c));
+    ws.on('error', () => {});
+  });
+});
+setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; try { ws.ping(); } catch {} } }, 30000).unref();
+
+server.listen(PORT, HOST, () => console.log(`Sunday Night Dishes on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`));
+const bye = () => { league.close(); server.close(); process.exit(0); };
+process.on('SIGTERM', bye);
+process.on('SIGINT', bye);
+
+module.exports = { server, league };
