@@ -2,7 +2,7 @@
 
 **Race your family through the chores while two AI commentators, a rubber glove and a sock, lose their minds over it on your TV.**
 
-- Live demo: being deployed to a Fly.io Sprite; the link goes here once it is up.
+- Live demo: **https://dishes-red-cavkk.sprites.app** (no sign-in; a laptop alone is enough)
 - Video: added here once it is recorded from the live demo.
 
 ## The story

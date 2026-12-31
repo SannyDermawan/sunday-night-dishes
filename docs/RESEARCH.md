@@ -28,6 +28,18 @@ What was checked during the build, what came out, and where it came from. Times 
 - Rooms (`test/rooms.test.js`, real server and WebSockets on one machine): wrong code, made-up key, four phones joining at once and a fifth refused, a full match where one player tries to press another player's button (ignored), the host key cannot score, a phone drops and comes back, VAR stops the clock, only the accused can answer, one VAR each, season points and memory surviving a server restart, "Forget everything", voices refusing free text, the landing opening no socket.
 - Home vs home (`test/duel.test.js`, two server processes on one machine): link, accept, live progress, final results, one server killed mid-match while the other finishes, broken and self links refused, the peer allow list.
 
+## On the live Sprite (2026-12-31, from 16:00 UTC)
+
+| Check | Result |
+|---|---|
+| Deploy | `dishes-red` runs the app from this repo as its `http` service on port 8080, Node 26 on the Sprite. The public address https://dishes-red-cavkk.sprites.app answers with no sign-in; `/api/health` reports `"commentary":"gateway","voice":"gateway"`. The Sprite shows 8 CPUs and 8 GB as its limits, not the 1 CPU / 2 GB the plan suggested; we found no setting for it in the tools we had. |
+| Connectors found inside the Sprite | `adaption` (Custom API) and Deepgram (built-in provider), each with a gateway address under `http://sprite.internal/v1/gateway/`. |
+| Bug found | The first deploy picked the upstream base URL from the connector listing instead of the gateway address, so the model answered 401 ("Invalid or revoked API key"). Fixed: the server now uses the `sprite.internal` gateway address and refuses to call an upstream directly. |
+| Live commentary through the connector | Booth call from inside the Sprite: 5 lines in 1.0 s, passed every check, nothing rejected. Log: `[ai] line via connector gateway (gemma-4-31b-it)`. |
+| Voice through the connector | `/voice/d3.0.0?w=rudy`: HTTP 200, `audio/mpeg`, 19,584 bytes in 2.3 s, starts with an MPEG frame header (0xFF 0xF3), so the gateway passed the audio through whole. Log: `[ai] voice via connector gateway (flux-gina-en, 19584 bytes)`. |
+| WebSocket through the Sprites proxy | A Node client connecting to `wss://dishes-red-cavkk.sprites.app/ws` gets the server's own answer, so sockets pass through the proxy. |
+| Cloud browser used for checks | It has no WebGL and its WebSockets never reach the server (closed with 1006 before the request arrives; the server log shows no attempt). So it shows the still-picture fallback and cannot play a league. Real browsers are not affected; screenshots are taken with headless Chromium on the Sprite instead. |
+
 ## Not tried yet
 
 - Anything on the live Sprite: the public URL, commentary and voices through the connectors, sleep and wake with the season kept, two Sprites playing each other.
