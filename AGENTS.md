@@ -19,7 +19,7 @@ Notes for anyone (human or agent) working on this repo.
 | `ADAPTION_API_KEY` | Laptop only: live commentary without a Sprite connector | unset: recorded lines |
 | `DEEPGRAM_API_KEY` | Laptop only: real voices without a Sprite connector | unset: cartoon babble |
 | `ADAPTION_GATEWAY_URL`, `DEEPGRAM_GATEWAY_URL` | Force a connector gateway address | found with `sprite-env connectors` |
-| `RUDY_VOICE`, `BAM_VOICE` | Default voices (`gina`, `sasha`, `haley`, `alicia`, `tegan` / `cliff`, `rufus`, `russ`, `wade`, `ross`) | `gina`, `cliff` |
+| `RUDY_VOICE`, `BAM_VOICE` | Default voices (`gina`, `sasha`, `haley`, `alicia`, `tegan` / `cliff`, `rufus`, `russ`, `wade`, `ross`, and more on /voices.html) | `gina`, `cole` |
 | `DUEL_PEERS` | Which servers home vs home may call | `https://*.sprites.app,http://localhost:*,http://127.0.0.1:*` |
 | `VOICE_PER_IP_HOUR`, `VOICE_NEW_PER_DAY`, `DUEL_PER_IP_MIN` | Limits | 400, 3000, 120 |
 | `QUIET` | Hide the `[ai]` log lines | unset |

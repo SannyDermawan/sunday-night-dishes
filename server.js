@@ -33,7 +33,7 @@ const league = new League({ store, chat: ai.chat, modelReady: () => modelMode !=
 // ---------- voices ----------
 const VOICES = {
   rudy: { list: ['gina', 'sasha', 'haley', 'alicia', 'tegan', 'jess', 'sienna', 'hannah', 'maeve', 'kelsey', 'paige', 'zoe'], def: process.env.RUDY_VOICE || 'gina' },
-  bam: { list: ['cliff', 'rufus', 'russ', 'wade', 'ross', 'warren', 'cole', 'sean', 'rohan', 'omar', 'karim', 'marcus'], def: process.env.BAM_VOICE || 'cliff' },
+  bam: { list: ['cliff', 'rufus', 'russ', 'wade', 'ross', 'warren', 'cole', 'sean', 'rohan', 'omar', 'karim', 'marcus'], def: process.env.BAM_VOICE || 'cole' },
 };
 // How hard the voices go. plain: the voice as Deepgram makes it. hype: faster, with
 // a broadcast sound (compressed, brighter, a little stadium echo). riot: faster
