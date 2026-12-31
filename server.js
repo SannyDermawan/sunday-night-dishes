@@ -39,11 +39,14 @@ const VOICES = {
 let DEMO = {};
 try { DEMO = JSON.parse(fs.readFileSync(path.join(PUB, 'laga.js'), 'utf8').replace(/^[\s\S]*?const LAGA=/, '').replace(/;\s*$/, '')); } catch (e) { console.error('demo match not loaded', e.message); }
 // a few fixed lines for the voice picker
+// narration for the video, spoken by the same two voices
+const NARRATION = ['BOTH: Glasses done!', 'RUDY: I said it first --', 'BAM: You said it wetter.', 'BAM: Same kitchen. Sixty-three percent of moms say they do more. Half of the dads say it is about equal.', 'RUDY: Chores start real arguments! So we gave the argument a button!', 'BAM: Pick a chore. Race your own usual time. That is how a nine year old beats Dad.', 'RUDY: Nobody breathe near the frying pan!', 'BAM: Every home is a Fly.io Sprite. It sleeps when we do. No keys inside. I checked.', 'BOTH: Last place takes the bins out!'];
 const SAMPLES = { rudy: 'RUDY: Two minutes ahead! Somebody frame that frying pan!', bam: 'BAM: Oh, this is delicious. That pan is a slip and slide for bacteria.' };
 function lineById(id) {
   let m;
   if ((m = /^d(\d)\.(\d{1,2})\.(\d)$/.exec(id))) return DEMO[m[1]]?.events?.[+m[2]]?.lines?.[+m[3]] ?? null;
   if ((m = /^s(rudy|bam)$/.exec(id))) return SAMPLES[m[1]];
+  if ((m = /^n(\d)$/.exec(id))) return NARRATION[+m[1]] ?? null;
   if (/^r[a-z0-9]{1,12}$/.test(id)) return league.lineText.get(id)?.text ?? null;
   return null;
 }
