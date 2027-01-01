@@ -62,7 +62,7 @@ flowchart LR
 - **One Sprite is one home's arena.** The server keeps the season on the Sprite's disk (one JSON file per home, written to a temp file and renamed). The Sprite sleeps when nobody is connected and wakes on the next request, with the season still there.
 - **The landing page opens no WebSocket**, so a visitor watching the demo match does not keep the Sprite awake. The TV and phones close their sockets at full time and after a tab has been hidden for five minutes.
 - **No API key lives in the Sprite.** Commentary goes through a Custom API connector named `adaption`, and voices through the Deepgram connector. The server finds the gateway with `sprite-env connectors`, calls it without an `Authorization` header, and the gateway adds the key. The server writes "via connector gateway" to its log for each line and voice it gets that way.
-- **Home vs home.** "Challenge another home" in the lobby makes a link. When another home (on another Sprite, here `dishes-blue`) opens it, the two servers swap live progress every two seconds and their final results. If one Sprite goes away mid-match, the other home finishes its own match as normal.
+- **Home vs home.** "Challenge another home" in the lobby makes a link. When another home (on another Sprite, here `dishes-blue`) opens it, the two servers swap live progress every two seconds and their final results. If one Sprite goes away mid-match, the other home finishes its own match as normal. Second home for trying it: https://dishes-blue-cavkk.sprites.app/league.html
 - What has and has not been checked on the live Sprite yet is listed in [docs/RESEARCH.md](docs/RESEARCH.md).
 - To install on a Sprite: `deploy/sprite.sh` (clone, `npm ci`, then a service on port 8080). See [AGENTS.md](AGENTS.md).
 
@@ -86,7 +86,7 @@ flowchart LR
 | Two neutral commentators | The comedy comes from Rudy and Bam fighting each other, never from mocking a family member. |
 | Live commentary, checked by code | The same joke is boring by week two. Lines name who, what, how fast, and last week's excuse. |
 | Instant reactions (cheer, burst, "Glasses done!") | The TV reacts before the model answers, so a slow model never leaves dead air. |
-| Real voices that cut each other off | Half of the joke is in the voices. Lines ending in `--` are cut off by the next speaker, and BOTH lines are spoken together. |
+| Real voices that cut each other off | Half of the joke is in the voices. Lines ending in `--` are cut off by the next speaker, and BOTH lines are spoken together. The server makes them sound like a stadium broadcast: faster delivery, a TV-mic sound, a crowd roar made from filtered noise, and Rudy repeating his big words. Try the styles and voices at `/voices.html`. |
 | Phone mic | Wet hands do not have to touch a screen. |
 | Join by link or QR | Any phone can join the match on the TV. |
 | VAR | Keeps everyone honest without a camera. |
