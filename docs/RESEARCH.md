@@ -61,6 +61,10 @@ What was checked during the build, what came out, and where it came from. Times 
 
 Frame rate and timings on a real phone have not been measured: the build machine has no browser, and the cloud browser has no WebGL.
 
+## Fresh clone (2027-01-01)
+
+`git clone` of the public repo into an empty folder, `npm install` (one package), `npm start` with no keys set: the server starts, `/api/health` reports `"commentary":"none","voice":"none"` (recorded lines and cartoon babble), and `npm test` passes 36 of 36 in that clone. Not tested: the same with the network switched off after `npm install`.
+
 ## Not tried yet
 
 - Anything on the live Sprite: the public URL, commentary and voices through the connectors, sleep and wake with the season kept, two Sprites playing each other.
